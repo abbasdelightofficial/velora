@@ -1,162 +1,362 @@
 /* ==========================================================================
-   VELORA STUDIOS — Interactive Features & Form Validation
+   VELORA STUDIOS — Sales-Driven Editorial Interactions & Quote Estimator
    ========================================================================== */
+
+const WHATSAPP_NUMBER = '447700900000'; // Replace with real studio WhatsApp number
 
 const PORTFOLIO_PLATES = [
   {
-    src: 'assets/images/portfolio-birthday-01.webp',
-    alt: 'Smiling young woman in a shimmering champagne dress posing with gold balloons in a warm dark studio',
-    title: 'Gold Balloon Birthday Glam',
-    location: 'Studio Session · Sweet 16 & Milestones',
-    spec: '2 Outfits · Balloons & Guided Posing',
+    src: 'assets/images/portfolio-trad-gele.webp',
+    alt: 'Nigerian bride in a gold gele headwrap, champagne sheer veil, beaded gown, and henna hands',
+    title: 'Gold Gele Bridal Portrait',
+    location: 'Traditional Bridal Preparation',
+    spec: 'True-to-Tone Lighting · Full Gallery',
+    category: 'weddings',
     graded: false,
   },
   {
     src: 'assets/images/portfolio-prewedding-01.webp',
-    alt: 'Engaged couple embracing outdoors in warm golden-hour sunlight wearing white and cream outfits',
-    title: 'Golden-Hour Pre-Wedding',
-    location: 'Maya & Daniel · Engagement Shoot',
-    spec: 'Outdoor Sunset · Natural Light',
+    alt: 'Engaged Nigerian couple embracing in tailored black attire against a warm bronze studio backdrop',
+    title: 'Zainab & Tunde — Pre-Wedding',
+    location: 'Warm Bronze Studio Series',
+    spec: '2 Looks · 5-Day Delivery',
+    category: 'weddings',
     graded: false,
   },
   {
-    src: 'assets/images/portfolio-birthday-02.webp',
-    alt: 'Young woman blowing out glowing birthday candles on a cake in front of shimmering gold tinsel',
-    title: 'Make a Wish — Cake Shoot',
-    location: "Talia's 20th · Studio Backdrop",
-    spec: 'Cake & Candles · Shimmer Setup',
-    graded: true,
+    src: 'assets/images/portfolio-birthday-01.webp',
+    alt: 'Poised woman in a wine satin dress seated with glossy balloons in a moody studio',
+    title: 'Milestone Birthday Glam',
+    location: 'Sweet 16, 21st & Milestone Studios',
+    spec: 'Guided Posing · 48h Sneak Peeks',
+    category: 'birthdays',
+    graded: false,
   },
   {
-    src: 'assets/images/portfolio-wedding-01.webp',
-    alt: 'Bride and groom hugging under a sunlit stone archway on their wedding day',
-    title: 'First Look Under the Arch',
-    location: 'Camille & Thomas · Wedding Day',
-    spec: 'Full Day · Couple Portraits',
+    src: 'assets/images/portfolio-grad-01.webp',
+    alt: 'Smiling university graduate in black academic gown holding her cap outdoors on campus',
+    title: 'Convocation & Induction',
+    location: 'Campus & Studio Portraits',
+    spec: 'Solo & Family · 48h Previews',
+    category: 'inductions',
     graded: false,
   },
   {
     src: 'assets/images/portfolio-wedding-02.webp',
-    alt: 'Outdoor wedding ceremony aisle lined with white flowers and wooden chairs beside a calm lake at sunset',
-    title: 'Sunset Lakeside Ceremony',
-    location: 'Full Wedding Day & Venue Details',
-    spec: 'Two Photographers · All Details',
+    alt: "Groom kneeling in a black tuxedo holding his bride's hands during a white wedding ceremony",
+    title: 'The Vows — White Wedding',
+    location: 'Ceremony & Reception Coverage',
+    spec: 'Two Photographers · Full Story',
+    category: 'weddings',
+    graded: false,
+  },
+  {
+    src: 'assets/images/portfolio-trad-01.webp',
+    alt: 'Traditional Igbo wedding couple in coral beads, embroidered red cap, and sequined gown',
+    title: 'Igba Nkwu — Coral & Lace',
+    location: 'Chidinma & Emeka · Full Day',
+    spec: 'Beads, Dance & Family Formals',
+    category: 'weddings',
     graded: false,
   },
   {
     src: 'assets/images/portfolio-portrait-01.webp',
-    alt: 'Warm natural-light portrait of a woman in a cozy brown turtleneck sweater against a cream wall',
-    title: 'Soft Window Portrait',
-    location: 'Solo Session · In-Studio',
-    spec: '60 Min Sitting · Soft Skin Edits',
-    graded: false,
-  },
-  {
-    src: 'assets/images/portfolio-portrait-02.webp',
-    alt: 'Warm black-and-white portrait of a man in a wool coat standing beside a bright apartment window',
-    title: 'Classic Black & White',
-    location: 'Personal Branding & Headshots',
-    spec: 'Timeless B&W · Clean Framing',
+    alt: 'Confident woman in a tailored black blazer against a rich espresso-brown studio backdrop',
+    title: 'Executive Brand Portrait',
+    location: 'Founders, Press & LinkedIn',
+    spec: 'Editorial Studio Lighting',
+    category: 'brands',
     graded: false,
   },
   {
     src: 'assets/images/portfolio-commercial-01.webp',
-    alt: 'Glass perfume bottle on a stone block with soft sunlight shadows and linen fabric',
-    title: 'Fragrance Product Shoot',
-    location: 'Beauty & Lifestyle Brands',
-    spec: 'Product Styling · Web & Social',
+    alt: 'Minimalist glass perfume bottle on travertine stone beside draped ivory linen in afternoon sunlight',
+    title: "Maison L'Aube Fragrance",
+    location: 'Commercial Product Campaign',
+    spec: 'Styling & Web-Ready Masters',
+    category: 'brands',
     graded: false,
   },
   {
-    src: 'assets/images/portfolio-event-02.webp',
-    alt: 'Two champagne bottles and glass coupes styled on a candlelit evening table',
-    title: 'Midnight Toast Details',
-    location: 'Birthday Dinners & Private Parties',
-    spec: 'Evening Lighting · Candid Vibe',
-    graded: true,
+    src: 'assets/images/portfolio-trad-02.webp',
+    alt: 'Couple in coordinated blue lace, gele, and agbada framed beneath a white architectural archway',
+    title: 'Aso-Oke & Agbada',
+    location: 'Amina & Yusuf · Nikkah',
+    spec: 'Traditional & Couple Portraits',
+    category: 'weddings',
+    graded: false,
+  },
+  {
+    src: 'assets/images/portfolio-venue-01.webp',
+    alt: 'Outdoor wedding ceremony aisle lined with white roses overlooking a serene lake at dusk',
+    title: 'Villa Lario Ceremony',
+    location: 'Destination Wedding · Lake Como',
+    spec: 'Architecture & Floral Details',
+    category: 'weddings',
+    graded: false,
+  },
+  {
+    src: 'assets/images/portfolio-trad-03.webp',
+    alt: "Close-up of a bride's diamond ring over gold-and-blue beaded traditional lace fabric",
+    title: 'Beadwork & Heirloom Ring',
+    location: 'Bridal Detail Editorial',
+    spec: 'Macro Craft & Texture',
+    category: 'weddings',
+    graded: false,
   },
   {
     src: 'assets/images/portfolio-event-01.webp',
-    alt: 'Classic banquet dining hall with crystal chandeliers, candles, and long white dinner tables',
-    title: 'Candlelit Dinner Setup',
-    location: 'Receptions, Showers & Galas',
-    spec: 'Room Decor · Before Guests Arrive',
+    alt: 'Grand neoclassical dining hall with crystal chandeliers, tapers, and white linen tables',
+    title: 'The Conservatory Gala',
+    location: 'Private Dinners & Receptions',
+    spec: 'Next-Morning Press Preview',
+    category: 'brands',
     graded: true,
   },
   {
     src: 'assets/images/project-maison.webp',
-    alt: 'Model in a cream pleated gown standing in a warm sunbeam inside a stone hall',
-    title: 'Autumn Fashion Lookbook',
-    location: 'Clothing Lines & Creative Brands',
-    spec: 'Lookbook · Campaign Stills',
+    alt: 'Fashion model in an ivory pleated couture gown standing in a beam of golden sunlight inside a limestone gallery',
+    title: 'Atelier Sorel — Autumn Couture',
+    location: 'Milan · Brand Campaign',
+    spec: 'Editorial Print & Digital Rights',
+    category: 'brands',
     graded: false,
   },
 ];
+
+const PACKAGE_CATALOG = {
+  weddings: {
+    label: 'Weddings & Pre-Wedding',
+    tiers: {
+      essential: {
+        name: 'Essential',
+        price: 750,
+        meta: 'Pre-wedding OR Registry · 3 hrs · 40 edited photos',
+        desc: 'Ideal for save-the-date pre-wedding shoots, court registries, or intimate engagement portraits.',
+        features: [
+          '3 hours studio or outdoor coverage',
+          '2 outfit changes & guided posing',
+          '40 naturally retouched photos',
+          '48-hour sneak peeks + 5-day gallery',
+        ],
+      },
+      signature: {
+        name: 'Signature',
+        price: 1850,
+        featured: true,
+        badge: 'Most Booked',
+        meta: 'Full day · 2 photographers · 48h previews',
+        desc: 'Complete single-day coverage for Traditional (Igba Nkwu / Nikkah) or White Weddings.',
+        features: [
+          'Up to 10 hours · Lead + second shooter',
+          'Getting ready, ceremony & reception',
+          '350+ color-calibrated edited photos',
+          'Complimentary digital invite preview set',
+        ],
+      },
+      luxury: {
+        name: 'Luxury Collection',
+        price: 3400,
+        meta: 'Pre-wedding + Full Wedding · Heirloom album',
+        desc: 'End-to-end coverage uniting your pre-wedding shoot, traditional ceremony, and white wedding.',
+        features: [
+          'Pre-wedding shoot + 2 wedding days',
+          'Lead & second editorial photographers',
+          '600+ edited photos + priority 24h sneak peeks',
+          'Hand-bound 40-page linen heirloom album',
+        ],
+      },
+    },
+  },
+  birthdays: {
+    label: 'Birthdays & Sweet 16',
+    tiers: {
+      essential: {
+        name: 'Essential',
+        price: 280,
+        meta: 'Studio · 1 hr · 1 outfit · 15 photos',
+        desc: 'Clean, flattering portraits for a crisp birthday post without spending all afternoon in studio.',
+        features: [
+          '60-minute private studio session',
+          '1 outfit + choice of neutral backdrop',
+          '15 glowing edited photographs',
+          '48-hour sneak peek included',
+        ],
+      },
+      signature: {
+        name: 'Signature',
+        price: 450,
+        featured: true,
+        badge: 'Most Booked',
+        meta: 'Studio or Outdoor · 2 hrs · 2–3 outfits',
+        desc: 'Our signature Sweet 16, 18th, 21st & 30th glam experience with cake, balloons & guided posing.',
+        features: [
+          '2-hour session · 2–3 outfit changes',
+          'Balloons, cake & props welcome',
+          '28 edited photos (natural skin tones)',
+          'Playlist, styling guidance & 48h previews',
+        ],
+      },
+      luxury: {
+        name: 'Luxury Collection',
+        price: 890,
+        meta: 'Studio shoot + Birthday Dinner · 50+ photos',
+        desc: 'Pairs your studio portrait session with candid evening coverage of your birthday dinner or party.',
+        features: [
+          '2-hour glam studio shoot (3 outfits)',
+          '3-hour dinner or party reportage',
+          '55+ edited high-resolution photos',
+          'Next-morning preview reel of highlights',
+        ],
+      },
+    },
+  },
+  inductions: {
+    label: 'Inductions & Grads',
+    tiers: {
+      essential: {
+        name: 'Essential',
+        price: 220,
+        meta: 'Solo Studio · 45 mins · 12 edited photos',
+        desc: 'Polished gown, wig-and-gown, or white-coat portraits delivered fast for announcements.',
+        features: [
+          '45-minute studio sitting',
+          '1 look (academic robe or white coat)',
+          '12 crisp edited portraits',
+          '48-hour delivery ready for social & CV',
+        ],
+      },
+      signature: {
+        name: 'Signature',
+        price: 380,
+        featured: true,
+        badge: 'Most Booked',
+        meta: 'Solo + Family · 90 mins · 2 outfits',
+        desc: 'Celebrate with proud parents, siblings, and best friends both in studio and on campus.',
+        features: [
+          '90-minute studio or campus session',
+          '2 looks (robe/white coat + formal attire)',
+          'Family & friend group shots included',
+          '25 edited photos + 48h sneak peeks',
+        ],
+      },
+      luxury: {
+        name: 'Luxury Collection',
+        price: 720,
+        meta: 'Ceremony Hall + Family Portraits · 60+ photos',
+        desc: 'Full coverage from your morning induction portraits through the ceremony and celebration lunch.',
+        features: [
+          'Pre-ceremony solo & family portraits',
+          'Live induction/convocation hall coverage',
+          '60+ edited photos + priority highlights',
+          'Framed 12×16 archival celebration print',
+        ],
+      },
+    },
+  },
+  brands: {
+    label: 'Portraits, Events & Brands',
+    tiers: {
+      essential: {
+        name: 'Essential',
+        price: 320,
+        meta: 'Executive Headshots · 1 hr · 15 photos',
+        desc: 'Sharp, confident studio portraits for founders, executives, press features, and LinkedIn.',
+        features: [
+          '60-minute lighting-sculpted session',
+          '2 wardrobe looks & pose coaching',
+          '15 retouched high-res portraits',
+          'Cropped sizes for LinkedIn & web',
+        ],
+      },
+      signature: {
+        name: 'Signature',
+        price: 950,
+        featured: true,
+        badge: 'Most Booked',
+        meta: 'Half-Day Brand / Event · 4 hrs · 45+ photos',
+        desc: 'Tailored product shoots, fashion lookbooks, or intimate dinner & corporate event coverage.',
+        features: [
+          '4 hours studio or on-location production',
+          'Product styling or event reportage',
+          '45+ color-graded commercial images',
+          'Web, print & social usage license',
+        ],
+      },
+      luxury: {
+        name: 'Luxury Collection',
+        price: 2200,
+        meta: 'Full Campaign / Gala · 8 hrs · Full Rights',
+        desc: 'Complete art-directed campaign or gala coverage designed to drive press and sales.',
+        features: [
+          '8-hour production + pre-shoot planning',
+          'Editorial lighting & creative direction',
+          '100+ master campaign / event images',
+          'Next-morning press preview selection',
+        ],
+      },
+    },
+  },
+};
 
 const PROJECTS = [
   {
-    kicker: 'Featured Story I',
-    title: 'Golden Hour Birthday Glam',
-    subtitle: 'Sweet 16 & Milestone Studio Shoot',
-    location: 'Main Studio · Warm Espresso Set',
-    year: '2026',
-    discipline: 'Birthdays',
-    medium: '48 hr Sneak Peeks',
-    src: 'assets/images/portfolio-birthday-01.webp',
-    alt: 'Young woman in a shimmering champagne dress with gold balloons in a warm studio',
+    kicker: 'Case Study I',
+    title: 'Atelier Sorel',
+    subtitle: 'Autumn Couture Campaign',
+    location: 'Palazzo Brera, Milan',
+    discipline: 'Brand Campaign',
+    delivery: '5-Day Master Delivery',
+    outcome: 'Press-Ready Launch Assets',
+    src: 'assets/images/project-maison.webp',
+    alt: 'Model in ivory pleated couture gown illuminated by golden sunlight inside a limestone gallery',
     story:
-      'Designed to feel fun, elevated, and totally stress-free. We started with a quick moodboard over WhatsApp, prepped metallic gold balloons and a warm backdrop before arrival, played a favorite playlist during the shoot, and walked through every pose step by step. The birthday girl had 2 outfit changes, a cake moment, and 30 glowing edited photos ready for Instagram and prints in less than a week.',
-    serviceName: 'Sweet 16 / Birthday Shoot',
+      'Atelier Sorel needed cohesive campaign visuals on a tight press schedule before their Milan and Paris showroom week. Shot over two golden mornings in an unassisted limestone gallery, we delivered 24 exhibition-grade frames and a digital lookbook in five days — giving their sales and PR teams immediate assets to drive seasonal buyer orders.',
+    serviceKey: 'brands',
+    tierKey: 'luxury',
     graded: false,
   },
   {
-    kicker: 'Featured Story II',
-    title: 'Maya & Daniel',
-    subtitle: 'Sunset Pre-Wedding Pictures',
-    location: 'Outdoor Park · Golden Hour',
-    year: '2026',
+    kicker: 'Case Study II',
+    title: 'Chidinma & Emeka',
+    subtitle: 'Igba Nkwu Traditional Wedding',
+    location: 'Family Residence & Event Centre',
+    discipline: 'Traditional Wedding',
+    delivery: '48h Previews · 3-Week Album',
+    outcome: '450+ True-Color Photos',
+    src: 'assets/images/portfolio-trad-01.webp',
+    alt: 'Traditional Igbo wedding couple wearing coral beads and embroidered red cap',
+    story:
+      'With a packed schedule spanning bead-dressing, traditional blessings, cultural dancers, and 300 reception guests, Chidinma and Emeka needed zero missed moments. Our two-photographer team mapped out every family group ahead of time, calibrated lighting specifically for deep reds, golds, and rich skin tones, and delivered 450 vibrant images plus a linen heirloom album.',
+    serviceKey: 'weddings',
+    tierKey: 'signature',
+    graded: false,
+  },
+  {
+    kicker: 'Case Study III',
+    title: 'Zainab & Tunde',
+    subtitle: 'Pre-Wedding & Save-the-Date Series',
+    location: 'Velora Studio · Bronze Set',
     discipline: 'Pre-Wedding',
-    medium: '5-Day Gallery',
+    delivery: '5-Day Gallery',
+    outcome: 'Invites, Flyers & Prints',
     src: 'assets/images/portfolio-prewedding-01.webp',
-    alt: 'Engaged couple holding each other closely in warm sunset light',
+    alt: 'Nigerian couple smiling warmly in black attire against a warm bronze backdrop',
     story:
-      'Maya and Daniel wanted pre-wedding photos that felt warm, romantic, and relaxed — nothing stiff or overly edited. We met an hour before sunset, coordinated clean ivory and black outfits, and spent 90 minutes laughing, walking, and catching soft backlight. They used the photos for their save-the-dates, digital invites, and a framed welcome print at their reception.',
-    serviceName: 'Pre-Wedding / Engagement Shoot',
+      'Booked online in under two minutes using our Essential Pre-Wedding package. Zainab and Tunde coordinated sleek black lace with warm bronze seamless lighting, then switched into classic cream attire. Every file was exported in both print and social dimensions so their save-the-dates, wedding website, and welcome canvas launched effortlessly.',
+    serviceKey: 'weddings',
+    tierKey: 'essential',
     graded: false,
-  },
-  {
-    kicker: 'Featured Story III',
-    title: 'Chandelier Celebration Night',
-    subtitle: 'Private Dinner & Reception Coverage',
-    location: 'Historic Banquet Hall',
-    year: '2025',
-    discipline: 'Events',
-    medium: 'Next-Morning Preview',
-    src: 'assets/images/project-gala.webp',
-    alt: 'Warm ballroom glowing with chandeliers and long dinner tables set for a celebration',
-    story:
-      'From the table flowers and candlelight before guests arrived to the toasts, speeches, and packed dance floor later that night, our team captured the full story without getting in the way. The host woke up the next morning to 20 ready-to-share highlight photos while we finished editing the full album.',
-    serviceName: 'Event or Party Coverage',
-    graded: true,
   },
 ];
 
-const SERVICE_META = {
-  birthdays: { label: '01 — Birthday & Sweet 16', note: 'Outfits · Cake · Guided Posing' },
-  weddings: { label: '02 — Pre-Wedding & Weddings', note: 'Engagements · Ceremonies · Receptions' },
-  portraits: { label: '03 — Portraits & Graduation', note: 'Solo · Friends · Family · Headshots' },
-  events: { label: '04 — Events & Brand Shoots', note: 'Parties · Lookbooks · Products' },
-};
+const fmtMoney = (n) => `$${Number(n).toLocaleString('en-US')}`;
 
 /* ---------- 1. Header Scroll State ---------- */
 const initHeader = () => {
   const header = document.getElementById('site-header');
   if (!header) return;
-
-  const update = () => {
-    header.classList.toggle('is-scrolled', window.scrollY > 48);
-  };
-
+  const update = () => header.classList.toggle('is-scrolled', window.scrollY > 48);
   update();
   window.addEventListener('scroll', update, { passive: true });
 };
@@ -164,7 +364,6 @@ const initHeader = () => {
 /* ---------- 2. Native Dialog Light-Dismiss Fallback ---------- */
 const initDialogSupport = () => {
   const dialogs = document.querySelectorAll('dialog');
-
   document.querySelectorAll('[data-close-dialog]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const dialog = btn.closest('dialog');
@@ -188,33 +387,25 @@ const initDialogSupport = () => {
   }
 };
 
-/* ---------- 3. Mobile Navigation Drawer ---------- */
+/* ---------- 3. Mobile Drawer ---------- */
 const initMobileMenu = () => {
   const toggle = document.getElementById('menu-toggle');
   const drawer = document.getElementById('mobile-menu-dialog');
   if (!toggle || !drawer) return;
-
-  toggle.addEventListener('click', () => {
-    drawer.showModal();
-  });
-
+  toggle.addEventListener('click', () => drawer.showModal());
   drawer.querySelectorAll('[data-close-drawer]').forEach((link) => {
-    link.addEventListener('click', () => {
-      drawer.close();
-    });
+    link.addEventListener('click', () => drawer.close());
   });
 };
 
 /* ---------- 4. Scroll Reveal Fallback ---------- */
 const initScrollReveals = () => {
-  const hasNativeScrollAnim = CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
+  const hasNative = CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
   const allowsMotion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
-
-  if (hasNativeScrollAnim || !allowsMotion) return;
+  if (hasNative || !allowsMotion) return;
 
   const targets = document.querySelectorAll('.reveal');
   if (!targets.length) return;
-
   const observer = new IntersectionObserver(
     (entries, obs) => {
       for (const entry of entries) {
@@ -224,31 +415,168 @@ const initScrollReveals = () => {
         }
       }
     },
-    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
   );
-
   targets.forEach((el) => {
     el.classList.add('js-reveal');
     observer.observe(el);
   });
 };
 
-/* ---------- 5. Portfolio Filtering ---------- */
+/* ---------- 5. Booking State & Live Quote Estimator ---------- */
+const createBookingController = () => {
+  const serviceSelect = document.getElementById('service-type');
+  const tierSelect = document.getElementById('package-tier');
+  const addonInputs = document.querySelectorAll('input[name="addons"]');
+
+  const elService = document.getElementById('quote-service-display');
+  const elPkg = document.getElementById('quote-pkg-display');
+  const elMeta = document.getElementById('quote-meta-display');
+  const elBase = document.getElementById('quote-base-price');
+  const elAddonCount = document.getElementById('quote-addons-count');
+  const elAddonPrice = document.getElementById('quote-addons-price');
+  const elTotal = document.getElementById('quote-total-price');
+  const elDeposit = document.getElementById('quote-deposit-price');
+  const elBalance = document.getElementById('quote-balance-price');
+
+  const getState = () => {
+    const sKey = serviceSelect?.value || 'weddings';
+    const tKey = tierSelect?.value || 'signature';
+    const cat = PACKAGE_CATALOG[sKey] || PACKAGE_CATALOG.weddings;
+    const tier = cat.tiers[tKey] || cat.tiers.signature;
+
+    const addons = [];
+    let addonsTotal = 0;
+    addonInputs.forEach((input) => {
+      if (input.checked) {
+        const price = Number(input.dataset.price || 0);
+        addons.push({ label: input.dataset.label, price });
+        addonsTotal += price;
+      }
+    });
+
+    const total = tier.price + addonsTotal;
+    const deposit = Math.round(total * 0.3);
+    const balance = total - deposit;
+    return { sKey, tKey, cat, tier, addons, addonsTotal, total, deposit, balance };
+  };
+
+  const renderQuote = () => {
+    const st = getState();
+    if (elService) elService.textContent = st.cat.label;
+    if (elPkg) elPkg.textContent = `${st.tier.name} Package`;
+    if (elMeta) elMeta.textContent = st.tier.meta;
+    if (elBase) elBase.textContent = fmtMoney(st.tier.price);
+    if (elAddonCount) elAddonCount.textContent = String(st.addons.length);
+    if (elAddonPrice) elAddonPrice.textContent = fmtMoney(st.addonsTotal);
+    if (elTotal) elTotal.textContent = fmtMoney(st.total);
+    if (elDeposit) elDeposit.textContent = fmtMoney(st.deposit);
+    if (elBalance) elBalance.textContent = fmtMoney(st.balance);
+  };
+
+  const selectPackage = (serviceKey, tierKey = 'signature') => {
+    if (serviceSelect && PACKAGE_CATALOG[serviceKey]) {
+      serviceSelect.value = serviceKey;
+    }
+    if (tierSelect && ['essential', 'signature', 'luxury'].includes(tierKey)) {
+      tierSelect.value = tierKey;
+    }
+    renderQuote();
+
+    // If user previously submitted a booking, reveal the form again cleanly
+    const form = document.getElementById('booking-form');
+    const confirmBox = document.getElementById('booking-confirmation');
+    if (form && confirmBox && form.hidden) {
+      confirmBox.hidden = true;
+      form.hidden = false;
+    }
+  };
+
+  serviceSelect?.addEventListener('change', renderQuote);
+  tierSelect?.addEventListener('change', renderQuote);
+  addonInputs.forEach((input) => input.addEventListener('change', renderQuote));
+
+  document.querySelectorAll('[data-quick-select]').forEach((link) => {
+    link.addEventListener('click', () => selectPackage(link.dataset.quickSelect, 'signature'));
+  });
+
+  renderQuote();
+  return { getState, renderQuote, selectPackage };
+};
+
+/* ---------- 6. Dynamic 3-Tier Pricing Grid ---------- */
+const initPackages = (bookingCtrl) => {
+  const grid = document.getElementById('pricing-grid');
+  const tabs = document.querySelectorAll('[data-pkg-tab]');
+  if (!grid || !tabs.length) return;
+
+  const renderCategory = (catKey) => {
+    const cat = PACKAGE_CATALOG[catKey];
+    if (!cat) return;
+
+    const tierKeys = ['essential', 'signature', 'luxury'];
+    grid.innerHTML = tierKeys
+      .map((tKey) => {
+        const tier = cat.tiers[tKey];
+        const deposit = Math.round(tier.price * 0.3);
+        const cls = tier.featured ? 'pricing-card pricing-card--featured' : 'pricing-card';
+        const btnCls = tier.featured ? 'btn btn--champagne pricing-card__btn' : 'btn btn--outline pricing-card__btn';
+        const badge = tier.badge ? `<span class="pricing-card__badge">${tier.badge}</span>` : '';
+        const items = tier.features.map((f) => `<li>${f}</li>`).join('');
+
+        return `
+          <article class="${cls}">
+            <div>
+              ${badge}
+              <p class="pricing-card__tier">${tier.name}</p>
+              <p class="pricing-card__price">${fmtMoney(tier.price)}</p>
+              <p class="pricing-card__deposit">Reserve today with ${fmtMoney(deposit)} (30% deposit)</p>
+              <p class="pricing-card__desc">${tier.desc}</p>
+              <ul class="pricing-card__list">${items}</ul>
+            </div>
+            <a href="#booking" class="${btnCls}" data-choose-pkg="${catKey}" data-choose-tier="${tKey}">
+              Select ${tier.name} &rarr;
+            </a>
+          </article>
+        `;
+      })
+      .join('');
+
+    grid.querySelectorAll('[data-choose-pkg]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        bookingCtrl.selectPackage(btn.dataset.choosePkg, btn.dataset.chooseTier);
+      });
+    });
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      renderCategory(tab.dataset.pkgTab);
+    });
+  });
+
+  renderCategory('weddings');
+};
+
+/* ---------- 7. Portfolio Filtering ---------- */
 const initPortfolioFilter = () => {
-  const tabs = document.querySelectorAll('.filter-tab');
+  const tabs = document.querySelectorAll('.portfolio .filter-tab');
   const cards = document.querySelectorAll('.portfolio-card');
   if (!tabs.length || !cards.length) return;
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const filter = tab.dataset.filter;
-
       tabs.forEach((t) => {
         const active = t === tab;
         t.classList.toggle('is-active', active);
         t.setAttribute('aria-selected', String(active));
       });
-
       cards.forEach((card) => {
         const matches = filter === 'all' || card.dataset.category === filter;
         card.classList.toggle('is-hidden', !matches);
@@ -257,8 +585,8 @@ const initPortfolioFilter = () => {
   });
 };
 
-/* ---------- 6. Portfolio Lightbox Dialog ---------- */
-const initLightbox = () => {
+/* ---------- 8. Lightbox Dialog (with Direct "Book This Style") ---------- */
+const initLightbox = (bookingCtrl) => {
   const dialog = document.getElementById('lightbox-dialog');
   const img = document.getElementById('lightbox-img');
   const title = document.getElementById('lightbox-title');
@@ -267,9 +595,9 @@ const initLightbox = () => {
   const counter = document.getElementById('lightbox-counter');
   const prevBtn = document.getElementById('lightbox-prev');
   const nextBtn = document.getElementById('lightbox-next');
+  const bookBtn = document.getElementById('lightbox-book-btn');
 
   if (!dialog || !img || !title) return;
-
   let currentIndex = 0;
 
   const render = (index) => {
@@ -294,107 +622,62 @@ const initLightbox = () => {
   prevBtn?.addEventListener('click', () => render(currentIndex - 1));
   nextBtn?.addEventListener('click', () => render(currentIndex + 1));
 
+  bookBtn?.addEventListener('click', () => {
+    const item = PORTFOLIO_PLATES[currentIndex];
+    bookingCtrl.selectPackage(item.category, 'signature');
+    dialog.close();
+  });
+
   dialog.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') render(currentIndex - 1);
     if (e.key === 'ArrowRight') render(currentIndex + 1);
   });
 };
 
-/* ---------- 7. Interactive Services Accordion & Sticky Preview ---------- */
-const initServices = () => {
-  const items = document.querySelectorAll('.service-item');
-  const previewImgs = document.querySelectorAll('.services-preview__img');
-  const previewLabel = document.getElementById('service-preview-label');
-  const previewNote = document.getElementById('service-preview-note');
-  if (!items.length) return;
-
-  const activate = (key) => {
-    items.forEach((item) => {
-      const isMatch = item.dataset.serviceKey === key;
-      const btn = item.querySelector('.service-item__trigger');
-      const body = item.querySelector('.service-item__body');
-      item.classList.toggle('is-active', isMatch);
-      btn?.setAttribute('aria-expanded', String(isMatch));
-      if (body) body.hidden = !isMatch;
-    });
-
-    previewImgs.forEach((img) => {
-      img.classList.toggle('is-active', img.dataset.serviceImg === key);
-    });
-
-    const meta = SERVICE_META[key];
-    if (meta && previewLabel && previewNote) {
-      previewLabel.textContent = meta.label;
-      previewNote.textContent = meta.note;
-    }
-  };
-
-  items.forEach((item) => {
-    const key = item.dataset.serviceKey;
-    const btn = item.querySelector('.service-item__trigger');
-    btn?.addEventListener('click', () => activate(key));
-  });
-
-  document.querySelectorAll('[data-preselect-service]').forEach((link) => {
-    link.addEventListener('click', () => {
-      const select = document.getElementById('service-type');
-      if (select) {
-        select.value = link.dataset.preselectService;
-        select.dispatchEvent(new Event('change', { bubbles: true }));
-      }
-    });
-  });
-};
-
-/* ---------- 8. Featured Story Dialog ---------- */
-const initProjects = () => {
+/* ---------- 9. Case Study Dialog ---------- */
+const initProjects = (bookingCtrl) => {
   const dialog = document.getElementById('project-dialog');
   const kicker = document.getElementById('project-modal-kicker');
   const img = document.getElementById('project-modal-img');
   const title = document.getElementById('project-modal-title');
   const subtitle = document.getElementById('project-modal-subtitle');
   const loc = document.getElementById('project-modal-location');
-  const year = document.getElementById('project-modal-year');
   const discipline = document.getElementById('project-modal-discipline');
-  const medium = document.getElementById('project-modal-medium');
+  const delivery = document.getElementById('project-modal-delivery');
+  const outcome = document.getElementById('project-modal-outcome');
   const story = document.getElementById('project-modal-story');
   const cta = document.getElementById('project-modal-cta');
 
   if (!dialog) return;
-
-  let activeProject = PROJECTS[0];
+  let active = PROJECTS[0];
 
   document.querySelectorAll('[data-open-project]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const project = PROJECTS[Number(btn.dataset.openProject)];
-      if (!project) return;
-      activeProject = project;
-      kicker.textContent = project.kicker;
-      img.src = project.src;
-      img.alt = project.alt;
-      img.classList.toggle('img-editorial-grade', project.graded);
-      title.textContent = project.title;
-      subtitle.textContent = project.subtitle;
-      loc.textContent = project.location;
-      year.textContent = project.year;
-      discipline.textContent = project.discipline;
-      medium.textContent = project.medium;
-      story.textContent = project.story;
+      const p = PROJECTS[Number(btn.dataset.openProject)];
+      if (!p) return;
+      active = p;
+      kicker.textContent = p.kicker;
+      img.src = p.src;
+      img.alt = p.alt;
+      img.classList.toggle('img-editorial-grade', p.graded);
+      title.textContent = p.title;
+      subtitle.textContent = p.subtitle;
+      loc.textContent = p.location;
+      discipline.textContent = p.discipline;
+      delivery.textContent = p.delivery;
+      outcome.textContent = p.outcome;
+      story.textContent = p.story;
       dialog.showModal();
     });
   });
 
   cta?.addEventListener('click', () => {
-    const select = document.getElementById('service-type');
-    if (select) {
-      select.value = activeProject.serviceName;
-      select.dispatchEvent(new Event('change', { bubbles: true }));
-    }
+    bookingCtrl.selectPackage(active.serviceKey, active.tierKey);
     dialog.close();
   });
 };
 
-/* ---------- 9. Testimonials Carousel ---------- */
+/* ---------- 10. Testimonials Carousel ---------- */
 const initTestimonials = () => {
   const stage = document.getElementById('testimonials-stage');
   const slides = document.querySelectorAll('.testimonial-slide');
@@ -438,22 +721,9 @@ const initTestimonials = () => {
     timer = setInterval(() => show(index + 1), 6800);
   };
 
-  prevBtn?.addEventListener('click', () => {
-    show(index - 1);
-    startAuto();
-  });
-
-  nextBtn?.addEventListener('click', () => {
-    show(index + 1);
-    startAuto();
-  });
-
-  dots.forEach((dot) => {
-    dot.addEventListener('click', () => {
-      show(Number(dot.dataset.dot));
-      startAuto();
-    });
-  });
+  prevBtn?.addEventListener('click', () => { show(index - 1); startAuto(); });
+  nextBtn?.addEventListener('click', () => { show(index + 1); startAuto(); });
+  dots.forEach((dot) => dot.addEventListener('click', () => { show(Number(dot.dataset.dot)); startAuto(); }));
 
   stage.addEventListener('mouseenter', stopAuto);
   stage.addEventListener('mouseleave', startAuto);
@@ -463,8 +733,8 @@ const initTestimonials = () => {
   startAuto();
 };
 
-/* ---------- 10. Accessible Form Validation ---------- */
-const initAccessibleForms = () => {
+/* ---------- 11. Accessible Forms & Booking Confirmation Handoff ---------- */
+const initAccessibleForms = (bookingCtrl) => {
   const linkError = (el, shown) => {
     const errorId = el.dataset.error;
     if (!errorId) return;
@@ -487,9 +757,7 @@ const initAccessibleForms = () => {
   const spokenText = (node) => {
     const copy = node.cloneNode(true);
     copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
-    copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => {
-      n.replaceWith(`${n.getAttribute('aria-label')}: `);
-    });
+    copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => n.replaceWith(`${n.getAttribute('aria-label')}: `));
     return copy.textContent.replace(/\s+/g, ' ').trim();
   };
 
@@ -514,9 +782,8 @@ const initAccessibleForms = () => {
     supportsUserInvalid ? el.matches(':user-invalid') : el.classList.contains('user-invalid-fallback');
 
   const syncAria = (el, announce = false) => {
-    if (!el?.matches?.('input, select, textarea')) return;
+    if (!el?.matches?.('input:not([type="checkbox"]), select, textarea')) return;
     const invalid = isFieldInvalid(el);
-
     if (invalid) {
       if (announce && !announced.has(el) && el.dataset.error) {
         announceError(el);
@@ -537,7 +804,7 @@ const initAccessibleForms = () => {
     }
   };
 
-  document.querySelectorAll('input, select, textarea').forEach((el) => syncAria(el));
+  document.querySelectorAll('input:not([type="checkbox"]), select, textarea').forEach((el) => syncAria(el));
 
   let pendingInvalidFocus = [];
   document.addEventListener(
@@ -562,93 +829,136 @@ const initAccessibleForms = () => {
     true
   );
 
-  document.addEventListener(
-    'blur',
-    (e) => {
-      const target = e.target;
-      if (!supportsUserInvalid && target.checkValidity) {
-        const state = dirtyFallback.get(target) || { hasInteracted: false, hasBlurred: false };
-        state.hasBlurred = true;
-        dirtyFallback.set(target, state);
-        if (state.hasInteracted) {
-          target.classList.toggle('user-invalid-fallback', !target.validity.valid);
-        }
-      }
-      syncAria(target, true);
-    },
-    true
-  );
+  document.addEventListener('blur', (e) => {
+    const t = e.target;
+    if (!supportsUserInvalid && t.checkValidity) {
+      const s = dirtyFallback.get(t) || { hasInteracted: false, hasBlurred: false };
+      s.hasBlurred = true;
+      dirtyFallback.set(t, s);
+      if (s.hasInteracted) t.classList.toggle('user-invalid-fallback', !t.validity.valid);
+    }
+    syncAria(t, true);
+  }, true);
 
   document.addEventListener('input', (e) => {
-    const target = e.target;
-    if (!supportsUserInvalid && target.checkValidity) {
-      const state = dirtyFallback.get(target) || { hasInteracted: false, hasBlurred: false };
-      state.hasInteracted = true;
-      dirtyFallback.set(target, state);
-      if (state.hasBlurred) {
-        target.classList.toggle('user-invalid-fallback', !target.validity.valid);
-      }
+    const t = e.target;
+    if (!supportsUserInvalid && t.checkValidity) {
+      const s = dirtyFallback.get(t) || { hasInteracted: false, hasBlurred: false };
+      s.hasInteracted = true;
+      dirtyFallback.set(t, s);
+      if (s.hasBlurred) t.classList.toggle('user-invalid-fallback', !t.validity.valid);
     }
-    if (target.hasAttribute?.('aria-invalid')) syncAria(target);
+    if (t.hasAttribute?.('aria-invalid')) syncAria(t);
   });
 
-  document.addEventListener(
-    'change',
-    (e) => {
-      const target = e.target;
-      if (!supportsUserInvalid && target.checkValidity) {
-        const state = dirtyFallback.get(target) || { hasInteracted: false, hasBlurred: false };
-        state.hasInteracted = true;
-        dirtyFallback.set(target, state);
-        if (state.hasBlurred) {
-          target.classList.toggle('user-invalid-fallback', !target.validity.valid);
-        }
-      }
-      syncAria(target, true);
-    },
-    true
-  );
+  document.addEventListener('change', (e) => {
+    const t = e.target;
+    if (!supportsUserInvalid && t.checkValidity) {
+      const s = dirtyFallback.get(t) || { hasInteracted: false, hasBlurred: false };
+      s.hasInteracted = true;
+      dirtyFallback.set(t, s);
+      if (s.hasBlurred) t.classList.toggle('user-invalid-fallback', !t.validity.valid);
+    }
+    syncAria(t, true);
+  }, true);
 
-  // Booking Form Submission
+  // Booking submission -> Reference ID + Itemized Summary + WhatsApp Handoff
   const bookingForm = document.getElementById('booking-form');
   const confirmation = document.getElementById('booking-confirmation');
   const confirmName = document.getElementById('confirm-name');
-  const confirmService = document.getElementById('confirm-service');
+  const confirmRef = document.getElementById('confirm-ref');
+  const confirmSummary = document.getElementById('confirm-summary');
+  const waBtn = document.getElementById('whatsapp-handoff');
+  const copyBtn = document.getElementById('copy-summary-btn');
+  const copyFeedback = document.getElementById('copy-feedback');
   const resetBtn = document.getElementById('reset-booking-btn');
+
+  let plainSummaryText = '';
 
   bookingForm?.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!bookingForm.checkValidity()) {
-      const firstInvalid = bookingForm.querySelector(':invalid');
-      firstInvalid?.focus();
+      bookingForm.querySelector(':invalid')?.focus();
       return;
     }
 
-    const nameVal = bookingForm.fullName.value.trim().split(' ')[0] || 'friend';
-    const serviceVal = bookingForm.serviceType.value || 'a photo session';
-    if (confirmName) confirmName.textContent = nameVal;
-    if (confirmService) confirmService.textContent = serviceVal;
+    const st = bookingCtrl.getState();
+    const fullName = bookingForm.fullName.value.trim();
+    const firstName = fullName.split(' ')[0] || 'Guest';
+    const dateVal = bookingForm.eventDate.value;
+    const locVal = bookingForm.location.value.trim() || 'To be confirmed';
+    const addonsText = st.addons.length ? st.addons.map((a) => a.label).join(', ') : 'None';
+    const refCode = `#VLR-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+
+    if (confirmName) confirmName.textContent = firstName;
+    if (confirmRef) confirmRef.textContent = refCode;
+
+    if (confirmSummary) {
+      confirmSummary.innerHTML = `
+        <div><dt>Reference</dt><dd>${refCode}</dd></div>
+        <div><dt>Shoot Type</dt><dd>${st.cat.label}</dd></div>
+        <div><dt>Package</dt><dd>${st.tier.name} (${fmtMoney(st.tier.price)})</dd></div>
+        <div><dt>Add-Ons</dt><dd>${addonsText}</dd></div>
+        <div><dt>Preferred Date</dt><dd>${dateVal}</dd></div>
+        <div><dt>Location</dt><dd>${locVal}</dd></div>
+        <div><dt>Estimated Total</dt><dd>${fmtMoney(st.total)} (${fmtMoney(st.deposit)} deposit)</dd></div>
+      `;
+    }
+
+    plainSummaryText = [
+      `Hello Velora Studios! I'd like to check availability for my booking:`,
+      `Ref: ${refCode}`,
+      `Name: ${fullName}`,
+      `Category: ${st.cat.label}`,
+      `Package: ${st.tier.name} (${fmtMoney(st.tier.price)})`,
+      `Add-Ons: ${addonsText}`,
+      `Preferred Date: ${dateVal}`,
+      `Location: ${locVal}`,
+      `Estimate: ${fmtMoney(st.total)} (30% deposit: ${fmtMoney(st.deposit)})`,
+      `Notes: ${bookingForm.message.value.trim()}`,
+    ].join('\n');
+
+    if (waBtn) {
+      waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(plainSummaryText)}`;
+    }
 
     bookingForm.hidden = true;
     if (confirmation) confirmation.hidden = false;
+    confirmation?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(plainSummaryText);
+      if (copyFeedback) {
+        copyFeedback.hidden = false;
+        copyFeedback.textContent = 'Summary copied to clipboard.';
+      }
+    } catch {
+      if (copyFeedback) {
+        copyFeedback.hidden = false;
+        copyFeedback.textContent = 'Select and copy the summary above.';
+      }
+    }
   });
 
   resetBtn?.addEventListener('click', () => {
     bookingForm?.reset();
-    bookingForm?.querySelectorAll('input, select, textarea').forEach((el) => {
+    bookingForm?.querySelectorAll('input:not([type="checkbox"]), select, textarea').forEach((el) => {
       el.classList.remove('user-invalid-fallback');
       dirtyFallback.delete(el);
       syncAria(el);
     });
+    bookingCtrl.renderQuote();
+    if (copyFeedback) copyFeedback.hidden = true;
     if (confirmation) confirmation.hidden = true;
     if (bookingForm) bookingForm.hidden = false;
     bookingForm?.fullName?.focus();
   });
 
-  // Updates Signup Submission
+  // Newsletter Signup
   const newsForm = document.getElementById('newsletter-form');
   const newsSuccess = document.getElementById('newsletter-success');
-
   newsForm?.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!newsForm.checkValidity()) {
@@ -657,9 +967,7 @@ const initAccessibleForms = () => {
     }
     newsForm.reset();
     if (newsSuccess) newsSuccess.hidden = false;
-    setTimeout(() => {
-      newsForm.querySelectorAll('input').forEach((el) => syncAria(el));
-    });
+    setTimeout(() => newsForm.querySelectorAll('input').forEach((el) => syncAria(el)));
   });
 };
 
@@ -669,10 +977,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initDialogSupport();
   initMobileMenu();
   initScrollReveals();
+  const bookingCtrl = createBookingController();
+  initPackages(bookingCtrl);
   initPortfolioFilter();
-  initLightbox();
-  initServices();
-  initProjects();
+  initLightbox(bookingCtrl);
+  initProjects(bookingCtrl);
   initTestimonials();
-  initAccessibleForms();
+  initAccessibleForms(bookingCtrl);
 });
