@@ -1,6 +1,6 @@
 # Velora Studios — Conversion-Driven Photography Studio Website
 
-> *"Every Frame Tells Forever."*
+> *"Every Frame Tells a Story."*
 
 A luxury, international, single-page website concept for **Velora Studios** — designed and engineered to solve the core business problems most photography studios face: **pricing confusion, slow DM-based booking friction, and missed inquiries.**
 
